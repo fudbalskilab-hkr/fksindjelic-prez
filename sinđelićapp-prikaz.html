@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FK Sinđelić — Klub menadžer</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bl:#CC0000;--bd:#991111;--navy:#0C1422;--n2:#212121;--n3:#2A2A2A;--yl:#FFD600;--wh:#fff;--tx:#DCE8F8;--mu:#6B80A0;--br:#363636;--gr:#00D46A;--rd:#FF6B35;--cd:#212121}
+body{font-family:'Barlow',sans-serif;background:var(--navy);color:var(--tx);height:100vh;display:flex;flex-direction:column;font-size:14px;overflow:hidden}
+.osw{font-family:'Oswald',sans-serif}
+.tb{background:var(--n2);border-bottom:2px solid var(--bl);padding:0 20px;display:flex;align-items:center;gap:16px;height:52px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:32px;height:32px;object-fit:contain}
+.logof{display:none;width:32px;height:32px;background:var(--bl);border-radius:50%;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;color:var(--navy)}
+.logo-t h2{font-size:16px;color:var(--bl);font-family:'Oswald',sans-serif;line-height:1}
+.logo-t p{font-size:10px;color:var(--mu)}
+.vsw{margin-left:auto;display:flex;gap:3px;background:var(--n3);padding:4px;border-radius:8px}
+.vb{padding:5px 14px;border:none;border-radius:6px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--mu);transition:all .15s}
+.vb.on{background:var(--bl);color:var(--navy)}
+.vb:hover:not(.on){color:var(--tx);background:var(--br)}
+.lay{display:flex;flex:1;overflow:hidden}
+.sb{width:190px;background:var(--n2);border-right:1px solid var(--br);flex-shrink:0;overflow-y:auto;padding:8px 0}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;color:var(--mu);font-weight:500;font-size:13px;border-left:3px solid transparent;transition:all .15s}
+.ni:hover{color:var(--tx);background:var(--n3)}
+.ni.on{color:var(--bl);border-left-color:var(--bl);background:rgba(0,174,239,.08)}
+.ni .ic{font-size:14px;width:18px;text-align:center}
+.mn{flex:1;overflow-y:auto;padding:18px 22px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.pt{font-size:20px;font-weight:700;color:var(--wh);font-family:'Oswald',sans-serif}
+.ps{font-size:12px;color:var(--mu);margin-top:2px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sk{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bl)}
+.sk.yl::after{background:var(--yl)}.sk.gr::after{background:var(--gr)}.sk.rd::after{background:var(--rd)}
+.sl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.8px}
+.sv{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:var(--wh);margin:4px 0 2px;line-height:1}
+.sm_{font-size:11px;color:var(--mu)}
+.si{position:absolute;right:12px;top:12px;font-size:24px;opacity:.1}
+.tw{background:var(--cd);border:1px solid var(--br);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.th{padding:11px 16px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between}
+.tt{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:8px 14px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--br);background:rgba(255,255,255,.02)}
+tbody tr{border-bottom:1px solid var(--br);transition:background .1s;cursor:pointer}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--n3)}
+tbody td{padding:8px 14px;font-size:13px}
+.bd{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.bg_{background:rgba(0,212,106,.13);color:var(--gr)}.br_{background:rgba(255,61,87,.13);color:var(--rd)}
+.bb{background:rgba(0,174,239,.13);color:var(--bl)}.by{background:rgba(255,214,0,.13);color:var(--yl)}
+.bm{background:rgba(107,128,160,.13);color:var(--mu)}
+.btn{padding:7px 14px;border:none;border-radius:7px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-p{background:var(--bl);color:var(--navy)}.btn-p:hover{background:var(--bd)}
+.btn-o{background:transparent;color:var(--bl);border:1px solid var(--bl)}.btn-o:hover{background:rgba(0,174,239,.1)}
+.btn-y{background:var(--yl);color:var(--navy)}.btn-r{background:var(--rd);color:#fff}
+.btn-s{padding:4px 10px;font-size:11px}
+.pb{display:inline-block;background:var(--n3);border:1px solid var(--br);padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;font-family:'Oswald',sans-serif}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tc{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:14px;cursor:pointer;transition:border-color .15s}
+.tc:hover{border-color:var(--bl)}
+.tc-n{font-family:'Oswald',sans-serif;font-size:15px;color:var(--wh)}
+.tc-a{font-size:11px;color:var(--mu);margin-top:1px}
+.tc-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--br);padding-top:10px;margin-top:10px;text-align:center}
+.tc-sv{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--wh)}
+.tc-sl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
+.ev{background:var(--cd);border:1px solid var(--br);border-left:4px solid var(--bl);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.ev.ut{border-left-color:var(--yl)}
+.ev-d{font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.ev-n{font-family:'Oswald',sans-serif;font-size:15px;margin:2px 0 5px}
+.ev-m{font-size:12px;color:var(--mu);display:flex;gap:14px;flex-wrap:wrap}
+.av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--bd));display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--navy);flex-shrink:0}
+.ph2{display:flex;align-items:center;gap:16px;margin-bottom:16px;background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:16px}
+.smi{display:inline-block;width:50px;height:4px;background:var(--br);border-radius:3px;vertical-align:middle;margin-left:5px;overflow:hidden}
+.smf{height:100%;background:var(--bl);border-radius:3px}
+.card{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:14px;margin-bottom:14px}
+.mc{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:14px;margin-bottom:12px}
+.inp{background:var(--n3);border:1px solid var(--br);border-radius:7px;padding:6px 12px;color:var(--tx);font-family:'Barlow',sans-serif;font-size:13px;outline:none;width:190px}
+.inp:focus{border-color:var(--bl)}
+.divrow{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--br)}
+.divrow:last-child{border-bottom:none}
+.sep{height:1px;background:var(--br);margin:12px 0}
+.mini-stat{background:var(--n3);border-radius:8px;padding:12px;text-align:center}
+.mini-stat-v{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--wh)}
+.mini-stat-l{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--br);border-radius:3px}
+
+/* ── BOTTOM NAV (mobile only) ── */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--n2);border-top:1px solid var(--br);z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.bnav-inner{display:flex;justify-content:space-around;padding:6px 0}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;cursor:pointer;color:var(--mu);font-size:10px;font-weight:600;border:none;background:none;min-width:52px;transition:color .15s}
+.bni.on{color:var(--bl)}
+.bni .bic{font-size:20px;line-height:1}
+
+/* role switcher mobile */
+.vsw-mob{display:none;background:var(--n3);border-bottom:1px solid var(--br);padding:6px 12px;gap:4px;justify-content:center}
+.vsw-mob .vb{flex:1;text-align:center;font-size:12px;padding:5px 6px}
+
+@media(max-width:700px){
+  /* header */
+  .tb{padding:0 12px;height:48px}
+  .logo-t h2{font-size:14px}
+  .logo-t p{display:none}
+  .vsw{display:none}
+  .vsw-mob{display:flex}
+
+  /* layout */
+  .lay{flex-direction:column}
+  .sb{display:none}
+  .mn{padding:12px 12px 80px}
+
+  /* bottom nav */
+  .bnav{display:block}
+
+  /* grids → 1 or 2 col */
+  .sg{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .g2{grid-template-columns:1fr;gap:10px}
+  .g3{grid-template-columns:1fr 1fr;gap:8px}
+  .g4{grid-template-columns:1fr 1fr;gap:8px}
+
+  /* tables scrollable */
+  .tw{overflow-x:auto}
+  table{min-width:520px}
+
+  /* header row */
+  .ph{flex-direction:column;gap:8px;align-items:flex-start}
+  .ph>div:last-child{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+  .ph .btn{flex:1;text-align:center}
+  .inp{width:100%}
+
+  /* cards */
+  .sk{padding:10px 12px}
+  .sv{font-size:22px}
+  .card{padding:12px}
+  .mc{padding:12px}
+
+  /* calendar grid tighter */
+  .ph2{flex-direction:column;align-items:flex-start;gap:10px}
+  .av{width:48px;height:48px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="tb">
+    <div class="logo">
+      <img id="clublogo" src="data:image/png;base64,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" onerror="this.style.display='none';document.getElementById('logofb').style.display='flex'" alt="FK Sinđelić"/>
+      <div id="logofb" class="logof">011</div>
+      <div class="logo-t"><h2>FK Sinđelić</h2><p>BEOGRAD</p></div>
+    </div>
+    <div class="vsw">
+      <button class="vb on" onclick="sv('predsednik')">🏆 Predsednik</button>
+      <button class="vb" onclick="sv('trener')">📋 Trener</button>
+      <button class="vb" onclick="sv('igrac')">⚽ Igrač</button>
+    </div>
+  </div>
+  <!-- mobile role switcher -->
+  <div class="vsw-mob" id="vswMob">
+    <button class="vb on" onclick="sv('predsednik')">🏆 Preds.</button>
+    <button class="vb" onclick="sv('trener')">📋 Trener</button>
+    <button class="vb" onclick="sv('igrac')">⚽ Igrač</button>
+  </div>
+  <div class="lay">
+    <aside class="sb" id="sidebar"></aside>
+    <main class="mn" id="main"></main>
+  </div>
+  <!-- bottom nav -->
+  <nav class="bnav"><div class="bnav-inner" id="bnav"></div></nav>
+</div>
+
+<script>
+const teams=[
+  {id:'u19',name:'Omladinci',age:'U19',trainer:'Marko Stanojević',asst:null,cnt:6,w:8,d:3,l:2,att:87},
+  {id:'u17a',name:'Kadeti A',age:'U17',trainer:'Dragan Petrović',asst:'Nemanja Vukić',cnt:5,w:10,d:2,l:3,att:91},
+  {id:'u17b',name:'Kadeti B',age:'U17',trainer:'Zoran Ilić',asst:null,cnt:4,w:6,d:4,l:4,att:83},
+  {id:'u15',name:'Pioniri',age:'U15',trainer:'Slobodan Marković',asst:null,cnt:5,w:9,d:2,l:2,att:89},
+  {id:'u13',name:'Mlađi pioniri',age:'U13',trainer:'Milan Đorđević',asst:'Bogdan Stanić',cnt:5,w:7,d:3,l:1,att:94},
+  {id:'u11',name:'Limači A',age:'U11',trainer:'Nikola Savić',asst:null,cnt:4,w:5,d:5,l:3,att:88},
+  {id:'u10',name:'Limači B',age:'U10',trainer:'Aleksandar Vuković',asst:null,cnt:3,w:4,d:3,l:5,att:82},
+];
+const players=[
+  {id:1,name:'Luka Horvat',pos:'GK',team:'u19',age:19,fee:true,goals:0,as:0,rat:7.4,att:18,tot:20},
+  {id:2,name:'Stefan Milić',pos:'CB',team:'u19',age:18,fee:true,goals:2,as:1,rat:7.1,att:17,tot:20},
+  {id:3,name:'Nikola Đorđević',pos:'CB',team:'u19',age:19,fee:false,goals:1,as:2,rat:7.3,att:19,tot:20},
+  {id:4,name:'Petar Jovanović',pos:'CM',team:'u19',age:18,fee:true,goals:5,as:7,rat:8.0,att:20,tot:20},
+  {id:5,name:'Marko Savić',pos:'ST',team:'u19',age:19,fee:true,goals:12,as:4,rat:8.3,att:18,tot:20},
+  {id:6,name:'Andrej Popović',pos:'LW',team:'u19',age:18,fee:false,goals:7,as:5,rat:7.8,att:15,tot:20},
+  {id:7,name:'Vuk Stanković',pos:'GK',team:'u17a',age:17,fee:true,goals:0,as:0,rat:7.2,att:19,tot:20},
+  {id:8,name:'Dušan Nikolić',pos:'RB',team:'u17a',age:16,fee:true,goals:1,as:4,rat:7.5,att:18,tot:20},
+  {id:9,name:'Aleksa Marković',pos:'CM',team:'u17a',age:17,fee:true,goals:6,as:8,rat:8.1,att:20,tot:20},
+  {id:10,name:'Jovan Petrović',pos:'CAM',team:'u17a',age:16,fee:false,goals:9,as:6,rat:8.4,att:17,tot:20},
+  {id:11,name:'Lazar Vuković',pos:'ST',team:'u17a',age:17,fee:true,goals:15,as:3,rat:8.6,att:19,tot:20},
+  {id:12,name:'Bojan Ilić',pos:'GK',team:'u17b',age:16,fee:true,goals:0,as:0,rat:6.9,att:16,tot:20},
+  {id:13,name:'Miloš Kovač',pos:'CB',team:'u17b',age:17,fee:true,goals:2,as:1,rat:7.0,att:18,tot:20},
+  {id:14,name:'Rastko Janković',pos:'CM',team:'u17b',age:16,fee:false,goals:4,as:5,rat:7.3,att:14,tot:20},
+  {id:15,name:'Nemanja Lazić',pos:'ST',team:'u17b',age:17,fee:true,goals:8,as:2,rat:7.7,att:17,tot:20},
+  {id:16,name:'Uroš Đukić',pos:'GK',team:'u15',age:15,fee:true,goals:0,as:0,rat:7.1,att:19,tot:20},
+  {id:17,name:'Milan Gajić',pos:'CB',team:'u15',age:14,fee:true,goals:1,as:1,rat:7.0,att:20,tot:20},
+  {id:18,name:'Bogdan Ristić',pos:'CM',team:'u15',age:15,fee:false,goals:3,as:6,rat:7.5,att:16,tot:20},
+  {id:19,name:'Danilo Tomić',pos:'CAM',team:'u15',age:14,fee:true,goals:7,as:9,rat:8.2,att:18,tot:20},
+  {id:20,name:'Srđan Vasić',pos:'ST',team:'u15',age:15,fee:true,goals:11,as:3,rat:8.0,att:19,tot:20},
+  {id:21,name:'Pavle Lukić',pos:'GK',team:'u13',age:13,fee:true,goals:0,as:0,rat:6.8,att:17,tot:18},
+  {id:22,name:'Đorđe Nedić',pos:'CB',team:'u13',age:12,fee:true,goals:1,as:0,rat:7.0,att:18,tot:18},
+  {id:23,name:'Aleksej Stević',pos:'CM',team:'u13',age:13,fee:true,goals:4,as:5,rat:7.6,att:18,tot:18},
+  {id:24,name:'Tadija Obradović',pos:'ST',team:'u13',age:12,fee:false,goals:8,as:2,rat:7.9,att:15,tot:18},
+  {id:25,name:'Kosta Blagojević',pos:'GK',team:'u13',age:11,fee:true,goals:0,as:0,rat:6.5,att:14,tot:18},
+  {id:26,name:'Lav Jovanović',pos:'CM',team:'u11',age:10,fee:true,goals:3,as:4,rat:7.2,att:15,tot:16},
+  {id:27,name:'Viktor Mitrović',pos:'ST',team:'u11',age:11,fee:false,goals:6,as:1,rat:7.5,att:13,tot:16},
+  {id:28,name:'Ognjen Filipović',pos:'LW',team:'u11',age:10,fee:true,goals:4,as:3,rat:7.1,att:16,tot:16},
+  {id:29,name:'Marjan Perić',pos:'RB',team:'u11',age:11,fee:true,goals:1,as:2,rat:6.9,att:14,tot:16},
+  {id:30,name:'Leon Pejić',pos:'CM',team:'u10',age:9,fee:true,goals:2,as:3,rat:7.0,att:13,tot:15},
+  {id:31,name:'Dino Simić',pos:'ST',team:'u10',age:10,fee:true,goals:5,as:1,rat:7.3,att:14,tot:15},
+  {id:32,name:'Emir Hadžić',pos:'GK',team:'u10',age:9,fee:false,goals:0,as:0,rat:6.7,att:12,tot:15},
+];
+const events=[
+  {date:'Uto, 29. Apr',name:'Trening — Omladinci U19',type:'trening',team:'U19',time:'17:00',loc:'Teren 1'},
+  {date:'Uto, 29. Apr',name:'Trening — Kadeti A U17',type:'trening',team:'U17A',time:'18:30',loc:'Teren 2'},
+  {date:'Sre, 30. Apr',name:'Trening — Pioniri U15',type:'trening',team:'U15',time:'17:00',loc:'Teren 1'},
+  {date:'Čet, 1. Maj',name:'Utakmica — FK Sinđelić U19 vs FK Partizan U19',type:'utakmica',team:'U19',time:'11:00',loc:'Teren 1'},
+  {date:'Čet, 1. Maj',name:'Trening — Mlađi pioniri U13',type:'trening',team:'U13',time:'17:30',loc:'Teren 3'},
+  {date:'Sub, 3. Maj',name:'Utakmica — FK Sinđelić U17A vs FK Bežanija',type:'utakmica',team:'U17A',time:'10:00',loc:'Gostujući'},
+  {date:'Sub, 3. Maj',name:'Utakmica — FK Sinđelić U15 vs FK Čukarički',type:'utakmica',team:'U15',time:'12:00',loc:'Teren 1'},
+  {date:'Ned, 4. Maj',name:'Trening — Limači U11',type:'trening',team:'U11',time:'10:00',loc:'Teren 2'},
+];
+const matches=[
+  {date:'26. Apr 2025',team:'U19 Omladinci',opp:'FK Zemun U19',score:'2-1',result:'pobeda',scorers:"Marko Savić (23'), Andrej Popović (67')",assists:'Petar Jovanović, Nikola Đorđević',cards:'1Ž'},
+  {date:'26. Apr 2025',team:'U17 Kadeti A',opp:'FK Vojvodina U17',score:'3-0',result:'pobeda',scorers:"Jovan Petrović (12'), Lazar Vuković (34', 78')",assists:'Aleksa Marković x2, Dušan Nikolić',cards:'0'},
+  {date:'27. Apr 2025',team:'U15 Pioniri',opp:'FK Radnički U15',score:'1-1',result:'remi',scorers:"Srđan Vasić (55')",assists:'Danilo Tomić',cards:'0'},
+  {date:'20. Apr 2025',team:'U19 Omladinci',opp:'FK Voždovac U19',score:'3-2',result:'pobeda',scorers:"Marko Savić (8', 45'), Petar Jovanović (71')",assists:'Andrej Popović, Stefan Milić',cards:'2Ž'},
+];
+
+// Planer state (May 2025, day -> events)
+window.pEv={
+  1:[{type:'utakmica',label:'vs FK Partizan U19',time:'11:00',loc:'Teren 1'}],
+  5:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  7:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  9:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  10:[{type:'utakmica',label:'vs FK BSK U19',time:'10:00',loc:'Gostujući'}],
+  12:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  14:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  16:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  17:[{type:'utakmica',label:'vs FK Radnički U19',time:'11:00',loc:'Teren 1'}],
+  19:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  21:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  24:[{type:'utakmica',label:'vs FK Napredak U19',time:'10:00',loc:'Gostujući'}],
+  26:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  28:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+  30:[{type:'trening',label:'Trening',time:'17:00',loc:'Teren 1'}],
+};
+window.selDay=null;
+window.rasporedView='calendar'; // 'calendar' | 'list'
+
+let cV='predsednik', cS={predsednik:'dash',trener:'mojTim',igrac:'profil'};
+const navs={
+  predsednik:[{id:'dash',ic:'📊',lb:'Dashboard'},{id:'igraci',ic:'👥',lb:'Igrači'},{id:'timovi',ic:'🏆',lb:'Timovi'},{id:'kalendar',ic:'📅',lb:'Kalendar'},{id:'clanarine',ic:'💰',lb:'Članarine'},{id:'analiza',ic:'📈',lb:'Analiza'}],
+  trener:[{id:'mojTim',ic:'👥',lb:'Moj tim'},{id:'treninzi',ic:'✅',lb:'Treninzi'},{id:'planer',ic:'📅',lb:'Planer'},{id:'utakmice',ic:'⚽',lb:'Utakmice'},{id:'analizaT',ic:'📈',lb:'Analiza'}],
+  igrac:[{id:'profil',ic:'👤',lb:'Moj profil'},{id:'raspored',ic:'📅',lb:'Raspored'},{id:'statIgrac',ic:'📊',lb:'Statistike'},{id:'claIgrac',ic:'💰',lb:'Članarina'}]
+};
+
+function sv(view){
+  cV=view;
+  document.querySelectorAll('.vb').forEach((b,i)=>{
+    b.classList.toggle('on',['predsednik','trener','igrac'][i]===view);
+  });
+  renderSB(); showSec(cS[view]);
+}
+function renderSB(){
+  const cur=cS[cV];
+  // sidebar (desktop)
+  document.getElementById('sidebar').innerHTML=navs[cV].map(n=>
+    `<div class="ni ${n.id===cur?'on':''}" onclick="showSec('${n.id}')"><span class="ic">${n.ic}</span>${n.lb}</div>`
+  ).join('');
+  // bottom nav (mobile) — show max 5 items
+  const bItems=navs[cV].slice(0,5);
+  const bnav=document.getElementById('bnav');
+  if(bnav) bnav.innerHTML=bItems.map(n=>
+    `<button class="bni ${n.id===cur?'on':''}" onclick="showSec('${n.id}')"><span class="bic">${n.ic}</span>${n.lb}</button>`
+  ).join('');
+  // mobile role switcher sync
+  const mob=document.getElementById('vswMob');
+  if(mob) mob.querySelectorAll('.vb').forEach((b,i)=>{
+    b.classList.toggle('on',['predsednik','trener','igrac'][i]===cV);
+  });
+}
+function showSec(id){
+  cS[cV]=id; renderSB();
+  document.getElementById('main').innerHTML=render(id);
+}
+
+function tName(id){const t=teams.find(t=>t.id===id);return t?t.age+' '+t.name:''}
+function feeBadge(f){return f?'<span class="bd bg_">Plaćeno</span>':'<span class="bd br_">Nije plaćeno</span>'}
+function rBar(r){const p=((r-5)/5*100).toFixed(0);return `<span style="font-weight:700;font-family:'Oswald',sans-serif">${r}</span><span class="smi"><span class="smf" style="width:${p}%"></span></span>`}
+
+function render(id){
+  switch(id){
+    case 'planer':return renderPlaner();
+    case 'dash':return renderDash();
+    case 'igraci':return renderIgraci();
+    case 'timovi':return renderTimovi();
+    case 'kalendar':return renderKalendar();
+    case 'clanarine':return renderClanarine();
+    case 'analiza':return renderAnaliza();
+    case 'mojTim':return renderMojTim();
+    case 'treninzi':return renderTreninzi();
+    case 'utakmice':return renderUtakmice();
+    case 'analizaT':return renderAnalizaT();
+    case 'profil':return renderProfil();
+    case 'raspored':return renderRaspored();
+    case 'statIgrac':return renderStatIgrac();
+    case 'claIgrac':return renderClaIgrac();
+    default:return '';
+  }
+}
+
+function renderDash(){
+  const np=players.filter(p=>!p.fee).length;
+  const avgA=Math.round(players.reduce((a,p)=>a+p.att/p.tot*100,0)/players.length);
+  return `
+  <div class="ph"><div><div class="pt">Dashboard</div><div class="ps">FK Sinđelić Beograd — April 2025</div></div>
+    <button class="btn btn-p">+ Novi igrač</button></div>
+  <div class="sg">
+    <div class="sk"><div class="si">👥</div><div class="sl">Ukupno igrača</div><div class="sv">${players.length}</div><div class="sm_">u ${teams.length} timova</div></div>
+    <div class="sk rd"><div class="si">💰</div><div class="sl">Neplaćene čl.</div><div class="sv" style="color:var(--rd)">${np}</div><div class="sm_">igrača nije platilo</div></div>
+    <div class="sk gr"><div class="si">📅</div><div class="sl">Dolaznost</div><div class="sv" style="color:var(--gr)">${avgA}%</div><div class="sm_">prosek kluba</div></div>
+    <div class="sk yl"><div class="si">🏆</div><div class="sl">Timova</div><div class="sv" style="color:var(--yl)">${teams.length}</div><div class="sm_">aktivnih generacija</div></div>
+  </div>
+  <div class="g2">
+    <div class="tw"><div class="th"><span class="tt">Nadolazeći eventi</span><span style="font-size:12px;color:var(--mu)">Ova nedelja</span></div>
+      ${events.slice(0,5).map(e=>`<div style="border-bottom:1px solid var(--br);padding:10px 16px;border-left:4px solid ${e.type==='utakmica'?'var(--yl)':'var(--bl)'}">
+        <div class="ev-d">${e.date}</div><div class="ev-n" style="font-size:14px">${e.name}</div>
+        <div class="ev-m"><span>🕐 ${e.time}</span><span>📍 ${e.loc}</span></div></div>`).join('')}
+    </div>
+    <div>
+      <div class="tw" style="margin-bottom:14px"><div class="th"><span class="tt">Neplaćene članarine</span>
+        <button class="btn btn-y btn-s" onclick="showSec('clanarine')">Vidi sve</button></div>
+        ${players.filter(p=>!p.fee).map(p=>`<div class="divrow">
+          <div><div style="font-weight:600;font-size:13px">${p.name}</div><div style="font-size:11px;color:var(--mu)">${tName(p.team)}</div></div>
+          <span class="bd br_">Nije plaćeno</span></div>`).join('')}
+      </div>
+      <div class="tw"><div class="th"><span class="tt">Poslednji rezultati</span></div>
+        ${matches.slice(0,3).map(m=>`<div class="divrow">
+          <div><div style="font-weight:600;font-size:13px">vs ${m.opp}</div><div style="font-size:11px;color:var(--mu)">${m.team} · ${m.date}</div></div>
+          <div style="text-align:right"><div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700">${m.score}</div>
+          <span class="bd ${m.result==='pobeda'?'bg_':m.result==='remi'?'bm':'br_'}">${m.result}</span></div></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function playersHTML(pl){
+  return pl.map(p=>`<tr>
+    <td style="color:var(--mu)">${p.id}</td>
+    <td><span style="font-weight:600">${p.name}</span></td>
+    <td><span class="pb">${p.pos}</span></td>
+    <td style="font-size:12px;color:var(--mu)">${tName(p.team)}</td>
+    <td>${p.age}</td>
+    <td>${p.att}/${p.tot} <span style="color:${p.att/p.tot>0.85?'var(--gr)':'var(--yl)'};">(${Math.round(p.att/p.tot*100)}%)</span></td>
+    <td>${p.goals} / ${p.as}</td>
+    <td>${rBar(p.rat)}</td>
+    <td>${feeBadge(p.fee)}</td>
+  </tr>`).join('');
+}
+
+function renderIgraci(){
+  return `<div class="ph"><div><div class="pt">Igrači</div><div class="ps">Svi igrači kluba — ${players.length} ukupno</div></div>
+    <div style="display:flex;gap:8px">
+      <input class="inp" id="srch" placeholder="🔍  Pretraži..." oninput="filterPlayers(this.value)"/>
+      <select class="inp" style="width:auto" onchange="filterTeam(this.value)" id="teamFilter">
+        <option value="">Svi timovi</option>
+        ${teams.map(t=>`<option value="${t.id}">${t.age} ${t.name}</option>`).join('')}
+      </select>
+      <button class="btn btn-p">+ Dodaj</button>
+    </div></div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Ime i prezime</th><th>Poz.</th><th>Tim</th><th>God.</th><th>Dolaznost</th><th>G/A</th><th>Ocena</th><th>Čl.</th></tr></thead>
+    <tbody id="playerBody">${playersHTML(players)}</tbody>
+  </table></div>`;
+}
+
+window.filterPlayers=function(v){
+  const tid=document.getElementById('teamFilter')?.value||'';
+  const pl=players.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())&&(tid===''||p.team===tid));
+  const b=document.getElementById('playerBody');if(b)b.innerHTML=playersHTML(pl);
+}
+window.filterTeam=function(tid){
+  const v=document.getElementById('srch')?.value||'';
+  const pl=players.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())&&(tid===''||p.team===tid));
+  const b=document.getElementById('playerBody');if(b)b.innerHTML=playersHTML(pl);
+}
+
+function renderTimovi(){
+  return `<div class="ph"><div><div class="pt">Timovi</div><div class="ps">Pregled svih generacija — od najstarijih</div></div>
+    <button class="btn btn-p">+ Novi tim</button></div>
+  <div class="g3">${teams.map(t=>`<div class="tc">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div class="tc-n">${t.name}</div><div class="tc-a">${t.age}</div></div>
+      <span class="bd bb">${t.age}</span>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:var(--bl)">👤 ${t.trainer}</div>
+    ${t.asst?`<div style="font-size:11px;color:var(--mu)">Asist: ${t.asst}</div>`:''}
+    <div class="tc-s">
+      <div><div class="tc-sv" style="color:var(--gr)">${t.w}</div><div class="tc-sl">Pobede</div></div>
+      <div><div class="tc-sv" style="color:var(--yl)">${t.d}</div><div class="tc-sl">Remiji</div></div>
+      <div><div class="tc-sv" style="color:var(--rd)">${t.l}</div><div class="tc-sl">Porazi</div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:11px;color:var(--mu)">${t.cnt} igrača · ${t.att}% dolaz.</span>
+      <button class="btn btn-o btn-s">Detalji</button>
+    </div>
+  </div>`).join('')}</div>`;
+}
+
+function renderKalendar(){
+  const tr=events.filter(e=>e.type==='trening');
+  const ut=events.filter(e=>e.type==='utakmica');
+  return `<div class="ph"><div><div class="pt">Kalendar</div><div class="ps">Nadolazeće aktivnosti</div></div>
+    <button class="btn btn-p">+ Zakaži</button></div>
+  <div class="g2">
+    <div><div style="font-family:'Oswald',sans-serif;font-size:13px;color:var(--mu);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">🟦 Treninzi</div>
+      ${tr.map(e=>`<div class="ev"><div class="ev-d">${e.date}</div><div class="ev-n">${e.name}</div>
+        <div class="ev-m"><span>🕐 ${e.time}</span><span>📍 ${e.loc}</span><span class="bd bb">${e.team}</span></div></div>`).join('')}</div>
+    <div><div style="font-family:'Oswald',sans-serif;font-size:13px;color:var(--mu);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">🟡 Utakmice</div>
+      ${ut.map(e=>`<div class="ev ut"><div class="ev-d">${e.date}</div><div class="ev-n">${e.name}</div>
+        <div class="ev-m"><span>🕐 ${e.time}</span><span>📍 ${e.loc}</span><span class="bd by">${e.team}</span></div></div>`).join('')}</div>
+  </div>`;
+}
+
+function renderClanarine(){
+  const paid=players.filter(p=>p.fee);
+  const unpaid=players.filter(p=>!p.fee);
+  return `<div class="ph"><div><div class="pt">Članarine</div><div class="ps">Pregled plaćanja — April 2025</div></div>
+    <button class="btn btn-r" onclick="alert('✉️ Mejl je poslat svim neplaćenim igračima (${unpaid.length} poruka)!')">📧 Pošalji mejl svima</button></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">${paid.length}</div><div class="mini-stat-l">Plaćeno</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--rd)">${unpaid.length}</div><div class="mini-stat-l">Nije plaćeno</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">${Math.round(paid.length/players.length*100)}%</div><div class="mini-stat-l">Naplata</div></div>
+  </div>
+  <div class="tw"><div class="th"><span class="tt">Neplaćene članarine</span><span style="font-size:12px;color:var(--rd)">${unpaid.length} igrača</span></div>
+    <table><thead><tr><th>Igrač</th><th>Tim</th><th>Starost</th><th>Status</th><th>Akcija</th></tr></thead>
+    <tbody>${unpaid.map(p=>`<tr>
+      <td><span style="font-weight:600">${p.name}</span></td>
+      <td style="font-size:12px;color:var(--mu)">${tName(p.team)}</td><td>${p.age}</td>
+      <td><span class="bd br_">Nije plaćeno</span></td>
+      <td>
+        <button class="btn btn-y btn-s" onclick="alert('✉️ Mejl poslat roditelju igrača ${p.name}!')">📧 Mejl</button>
+        <button class="btn btn-p btn-s" style="margin-left:4px" onclick="alert('✅ Plaćanje zabeleženo za ${p.name}!')">✓ Zabeleži</button>
+      </td></tr>`).join('')}
+    </tbody></table></div>
+  <div class="tw" style="margin-top:4px"><div class="th"><span class="tt">Plaćene članarine</span><span style="font-size:12px;color:var(--gr)">${paid.length} igrača</span></div>
+    <table><thead><tr><th>Igrač</th><th>Tim</th><th>Starost</th><th>Status</th></tr></thead>
+    <tbody>${paid.map(p=>`<tr>
+      <td><span style="font-weight:600">${p.name}</span></td>
+      <td style="font-size:12px;color:var(--mu)">${tName(p.team)}</td><td>${p.age}</td>
+      <td><span class="bd bg_">✓ Plaćeno</span></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAnaliza(){
+  return `<div class="ph"><div><div class="pt">Analiza</div><div class="ps">Rezultati i statistike — sezona 2024/25</div></div></div>
+  <div class="g4">
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">47</div><div class="mini-stat-l">Golova</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">82</div><div class="mini-stat-l">Asistencija</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">49</div><div class="mini-stat-l">Pobeda</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--rd)">20</div><div class="mini-stat-l">Poraza</div></div>
+  </div>
+  <div style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:12px">Poslednje utakmice</div>
+  ${matches.map(m=>`<div class="mc">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div><div style="font-family:'Oswald',sans-serif;font-size:16px">FK Sinđelić ${m.team} vs ${m.opp}</div>
+      <div style="font-size:11px;color:var(--mu)">${m.date}</div></div>
+      <div style="text-align:right"><div style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700">${m.score}</div>
+      <span class="bd ${m.result==='pobeda'?'bg_':m.result==='remi'?'bm':'br_'}">${m.result.toUpperCase()}</span></div>
+    </div>
+    <div class="sep"></div>
+    <div class="g2" style="font-size:12px;margin-bottom:6px">
+      <div><span style="color:var(--mu)">⚽ </span>${m.scorers}</div>
+      <div><span style="color:var(--mu)">🎯 </span>${m.assists}</div>
+    </div>
+    <div style="font-size:12px"><span style="color:var(--mu)">🟨 Kartoni: </span>${m.cards}</div>
+    <div style="margin-top:8px"><button class="btn btn-o btn-s">📹 Dodaj analizu</button></div>
+  </div>`).join('')}
+  <div style="font-family:'Oswald',sans-serif;font-size:15px;margin:4px 0 12px">Top strelci kluba</div>
+  <div class="tw"><table><thead><tr><th>#</th><th>Igrač</th><th>Tim</th><th>Golovi</th><th>Asistencije</th><th>Ocena</th></tr></thead>
+  <tbody>${[...players].sort((a,b)=>b.goals-a.goals).slice(0,8).map((p,i)=>`<tr>
+    <td style="color:var(--yl);font-family:'Oswald',sans-serif;font-weight:700">${i+1}</td>
+    <td style="font-weight:600">${p.name}</td>
+    <td style="font-size:12px;color:var(--mu)">${tName(p.team)}</td>
+    <td><span style="font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;color:var(--gr)">${p.goals}</span></td>
+    <td>${p.as}</td><td>${rBar(p.rat)}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderMojTim(){
+  const myP=players.filter(p=>p.team==='u19');
+  const avg=Math.round(myP.reduce((a,p)=>a+p.att/p.tot*100,0)/myP.length);
+  return `<div class="ph2">
+    <div class="av">MS</div>
+    <div><div style="font-family:'Oswald',sans-serif;font-size:18px;color:var(--wh)">Marko Stanojević</div>
+    <div style="font-size:12px;color:var(--mu);margin-top:2px">Trener · U19 Omladinci</div>
+    <div style="margin-top:8px;display:flex;gap:8px">
+      <span class="bd bb">U19 Omladinci</span><span class="bd bg_">${avg}% dolaznost</span></div></div>
+  </div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="mini-stat"><div class="mini-stat-v">${myP.length}</div><div class="mini-stat-l">Igrača</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">8</div><div class="mini-stat-l">Pobeda</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--yl)">3</div><div class="mini-stat-l">Remija</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--rd)">2</div><div class="mini-stat-l">Poraza</div></div>
+  </div>
+  <div class="tw"><div class="th"><span class="tt">Moji igrači</span></div>
+    <table><thead><tr><th>Igrač</th><th>Poz.</th><th>Dolaznost</th><th>G/A</th><th>Ocena</th><th>Čl.</th></tr></thead>
+    <tbody>${myP.map(p=>`<tr>
+      <td style="font-weight:600">${p.name}</td>
+      <td><span class="pb">${p.pos}</span></td>
+      <td>${p.att}/${p.tot} (${Math.round(p.att/p.tot*100)}%)</td>
+      <td>${p.goals}/${p.as}</td><td>${rBar(p.rat)}</td><td>${feeBadge(p.fee)}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderTreninzi(){
+  const myP=players.filter(p=>p.team==='u19');
+  return `<div class="ph"><div><div class="pt">Treninzi</div><div class="ps">Evidencija dolaznosti — U19 Omladinci</div></div>
+    <button class="btn btn-p">+ Zakaži trening</button></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div><div style="font-family:'Oswald',sans-serif;font-size:16px">Trening — 27. April 2025</div>
+      <div style="font-size:12px;color:var(--mu)">17:00 · Teren 1</div></div>
+      <span class="bd bg_">Završeno</span>
+    </div>
+    ${myP.map((p,i)=>{const pr=i!==2&&i!==5;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--br)">
+        <span style="font-weight:500">${p.name}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-s" id="d${p.id}" style="background:${pr?'var(--gr)':'var(--n3)'};color:${pr?'var(--navy)':'var(--mu)'};border:none"
+            onclick="document.getElementById('d${p.id}').style.background='var(--gr)';document.getElementById('d${p.id}').style.color='var(--navy)';document.getElementById('n${p.id}').style.background='var(--n3)';document.getElementById('n${p.id}').style.color='var(--mu)'">✓ Došao</button>
+          <button class="btn btn-s" id="n${p.id}" style="background:${!pr?'var(--rd)':'var(--n3)'};color:${!pr?'#fff':'var(--mu)'};border:none"
+            onclick="document.getElementById('n${p.id}').style.background='var(--rd)';document.getElementById('n${p.id}').style.color='#fff';document.getElementById('d${p.id}').style.background='var(--n3)';document.getElementById('d${p.id}').style.color='var(--mu)'">✗ Nije</button>
+        </div>
+      </div>`;}).join('')}
+    <button class="btn btn-p" style="margin-top:12px;width:100%" onclick="alert('✅ Trening zaključen i sačuvan!')">Zaključi trening</button>
+  </div>
+  <div class="card" style="opacity:.55">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-family:'Oswald',sans-serif;font-size:16px">Trening — 29. April 2025</div>
+      <div style="font-size:12px;color:var(--mu)">17:00 · Teren 1</div></div>
+      <span class="bd bm">Nadolazeće</span>
+    </div>
+  </div>`;
+}
+
+function renderUtakmice(){
+  const my=matches.filter(m=>m.team.includes('U19'));
+  return `<div class="ph"><div><div class="pt">Utakmice</div><div class="ps">U19 Omladinci — sezona 2024/25</div></div>
+    <button class="btn btn-p">+ Unesi rezultat</button></div>
+  ${my.map(m=>`<div class="mc">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div><div style="font-family:'Oswald',sans-serif;font-size:16px">vs ${m.opp}</div>
+      <div style="font-size:11px;color:var(--mu)">${m.date}</div></div>
+      <div style="text-align:right"><div style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:700">${m.score}</div>
+      <span class="bd ${m.result==='pobeda'?'bg_':'bm'}">${m.result.toUpperCase()}</span></div>
+    </div>
+    <div class="sep"></div>
+    <div style="font-size:12px;margin-bottom:5px"><span style="color:var(--mu)">⚽ </span>${m.scorers}</div>
+    <div style="font-size:12px;margin-bottom:8px"><span style="color:var(--mu)">🎯 </span>${m.assists}</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-o btn-s">📹 Dodaj link analize</button>
+      <button class="btn btn-s" style="background:var(--n3);color:var(--tx);border:none" onclick="alert('Otvaranje ocene igrača...')">⭐ Ocene igrača</button>
+    </div>
+  </div>`).join('')}`;
+}
+
+function renderAnalizaT(){
+  return `<div class="ph"><div><div class="pt">Analiza</div><div class="ps">U19 Omladinci — video i statistike</div></div></div>
+  <div class="card">
+    <div style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:12px">📹 Video analize</div>
+    ${[{n:'FK Sinđelić U19 vs FK Zemun U19',d:'26. Apr 2025',r:'Pobeda 2-1',l:'Google Drive'},
+       {n:'FK Sinđelić U19 vs FK Voždovac U19',d:'20. Apr 2025',r:'Pobeda 3-2',l:'YouTube'}].map(v=>`
+    <div style="background:var(--n3);border:1px solid var(--br);border-radius:8px;padding:12px;margin-bottom:8px">
+      <div style="font-weight:600">${v.n}</div>
+      <div style="font-size:12px;color:var(--mu);margin:3px 0">${v.d} · ${v.r}</div>
+      <a href="#" style="color:var(--bl);font-size:12px" onclick="alert('Otvaranje na ${v.l}...');return false">🔗 Otvori na ${v.l}</a>
+    </div>`).join('')}
+    <button class="btn btn-o" style="margin-top:8px">+ Dodaj link</button>
+  </div>
+  <div class="tw"><div class="th"><span class="tt">Statistike igrača</span></div>
+    <table><thead><tr><th>Igrač</th><th>Golovi</th><th>Asist.</th><th>Prosek ocena</th></tr></thead>
+    <tbody>${players.filter(p=>p.team==='u19').sort((a,b)=>b.goals-a.goals).map(p=>`<tr>
+      <td style="font-weight:600">${p.name}</td>
+      <td><span style="font-family:'Oswald',sans-serif;font-weight:700;color:var(--gr)">${p.goals}</span></td>
+      <td>${p.as}</td><td>${rBar(p.rat)}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderProfil(){
+  const me=players[4];
+  return `<div class="ph2">
+    <div class="av" style="width:72px;height:72px;font-size:28px">MS</div>
+    <div><div style="font-family:'Oswald',sans-serif;font-size:20px;color:var(--wh)">${me.name}</div>
+    <div style="font-size:12px;color:var(--mu);margin-top:2px">Napadač (ST) · FK Sinđelić Beograd</div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="bd bb">U19 Omladinci</span>
+      <span class="bd by">${me.age} god.</span>
+      ${feeBadge(me.fee)}</div></div>
+  </div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">${me.goals}</div><div class="mini-stat-l">Golova</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">${me.as}</div><div class="mini-stat-l">Asistencija</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">${me.att}/${me.tot}</div><div class="mini-stat-l">Treninzi</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--bl)">${me.rat}</div><div class="mini-stat-l">Prosek</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div style="font-family:'Oswald',sans-serif;font-size:13px;margin-bottom:10px;color:var(--mu)">POSLEDNJE OCENE</div>
+      ${['vs FK Zemun','vs FK Voždovac','vs FK BSK','vs FK Kolubara'].map((o,i)=>{
+        const r=[8.5,8.7,7.2,8.0][i];
+        return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br);font-size:13px">
+          <span style="color:var(--mu)">${o}</span>
+          <span style="font-family:'Oswald',sans-serif;font-weight:700;color:${r>=8?'var(--gr)':'var(--tx)'}">${r}</span></div>`;}).join('')}
+    </div>
+    <div class="card"><div style="font-family:'Oswald',sans-serif;font-size:13px;margin-bottom:10px;color:var(--mu)">GOLI PO UTAKMICI</div>
+      ${['vs FK Zemun','vs FK Voždovac','vs FK BSK','vs FK Kolubara'].map((o,i)=>{
+        const g=[1,2,1,0][i];
+        return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br);font-size:13px">
+          <span style="color:var(--mu)">${o}</span><span>${g?'⚽'.repeat(g):'—'}</span></div>`;}).join('')}
+    </div>
+  </div>`;
+}
+
+function calGrid(editable){
+  // May 2025: day 1 = Thursday = offset 3 in Mon-Sun week
+  const dNames=['Pon','Uto','Sre','Čet','Pet','Sub','Ned'];
+  const offset=3; const total=31;
+  const today=29; // Apr 29 demo — highlight today-adjacent
+  let cells='';
+  for(let i=0;i<offset;i++) cells+=`<div></div>`;
+  for(let d=1;d<=total;d++){
+    const evs=window.pEv[d]||[];
+    const hasTr=evs.some(e=>e.type==='trening');
+    const hasUt=evs.some(e=>e.type==='utakmica');
+    const isSel=window.selDay===d;
+    const dots=evs.map(e=>`<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${e.type==='utakmica'?'var(--yl)':'var(--bl)'};margin:1px"></span>`).join('');
+    cells+=`<div onclick="${editable?`selectDay(${d})`:`selectDay(${d})`}" style="
+      min-height:52px;padding:6px 4px;border-radius:8px;cursor:pointer;text-align:center;
+      background:${isSel?'var(--bl)':evs.length?'var(--n3)':'transparent'};
+      border:1px solid ${isSel?'var(--bl)':evs.length?'var(--br)':'transparent'};
+      transition:background .15s;position:relative
+    " onmouseover="if(${!isSel})this.style.background='var(--n3)'" onmouseout="if(${!isSel})this.style.background='${evs.length?'var(--n3)':'transparent'}'">
+      <div style="font-size:13px;font-weight:${evs.length?'700':'400'};color:${isSel?'var(--navy)':evs.length?'var(--tx)':'var(--mu)'}">${d}</div>
+      <div style="display:flex;justify-content:center;gap:2px;margin-top:4px;flex-wrap:wrap">${dots}</div>
+    </div>`;
+  }
+  const header=dNames.map(d=>`<div style="text-align:center;font-size:10px;font-weight:700;color:var(--mu);padding:6px 0;text-transform:uppercase;letter-spacing:.5px">${d}</div>`).join('');
+  return `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px 8px 8px">${header}${cells}</div>`;
+}
+
+function renderPlaner(){
+  const sel=window.selDay;
+  const selEvs=sel?(window.pEv[sel]||[]):[];
+  const trCount=Object.values(window.pEv).flat().filter(e=>e.type==='trening').length;
+  const utCount=Object.values(window.pEv).flat().filter(e=>e.type==='utakmica').length;
+  return `
+  <div class="ph"><div><div class="pt">Planer</div><div class="ps">U19 Omladinci — Maj 2025</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span style="font-size:12px;color:var(--mu)">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bl);margin-right:4px"></span>Trening
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yl);margin:0 4px 0 10px"></span>Utakmica
+      </span>
+    </div>
+  </div>
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--br)">
+          <button class="btn btn-o btn-s">← April</button>
+          <span style="font-family:'Oswald',sans-serif;font-size:16px">Maj 2025</span>
+          <button class="btn btn-o btn-s">Jun →</button>
+        </div>
+        ${calGrid(true)}
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div class="mini-stat" style="flex:1"><div class="mini-stat-v" style="color:var(--bl)">${trCount}</div><div class="mini-stat-l">Treninga</div></div>
+        <div class="mini-stat" style="flex:1"><div class="mini-stat-v" style="color:var(--yl)">${utCount}</div><div class="mini-stat-l">Utakmica</div></div>
+        <div class="mini-stat" style="flex:1"><div class="mini-stat-v">${trCount+utCount}</div><div class="mini-stat-l">Ukupno</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="dayPanel">
+        ${sel ? `
+          <div style="font-family:'Oswald',sans-serif;font-size:17px;margin-bottom:12px">${sel}. Maj 2025</div>
+          ${selEvs.length ? selEvs.map(e=>`
+            <div style="background:var(--n3);border-radius:8px;padding:12px;margin-bottom:8px;border-left:4px solid ${e.type==='utakmica'?'var(--yl)':'var(--bl)'}">
+              <div style="font-weight:600;margin-bottom:4px">${e.type==='utakmica'?'⚽':'🏃'} ${e.label}</div>
+              <div style="font-size:12px;color:var(--mu)">🕐 ${e.time} &nbsp; 📍 ${e.loc}</div>
+              <button class="btn btn-s" style="background:var(--rd);color:#fff;border:none;margin-top:8px;font-size:11px" onclick="delEv(${sel},'${e.label}')">Obriši</button>
+            </div>`).join('') : '<div style="color:var(--mu);font-size:13px">Nema zakazanih aktivnosti.</div>'}
+          <div class="sep"></div>
+          <div style="font-family:'Oswald',sans-serif;font-size:14px;margin-bottom:10px">+ Dodaj trening</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <input class="inp" style="width:100%" id="newTime" placeholder="Vreme (npr. 17:00)" value="17:00"/>
+            <input class="inp" style="width:100%" id="newLoc" placeholder="Teren / lokacija" value="Teren 1"/>
+            <input class="inp" style="width:100%" id="newNote" placeholder="Napomena (opciono)"/>
+            <button class="btn btn-p" style="width:100%" onclick="addTrening(${sel})">✓ Zakaži trening</button>
+          </div>
+        ` : `
+          <div style="text-align:center;padding:24px 0;color:var(--mu)">
+            <div style="font-size:32px;margin-bottom:8px">📅</div>
+            <div style="font-size:13px">Klikni na dan u kalendaru<br>da vidiš ili dodaš aktivnost</div>
+          </div>
+        `}
+      </div>
+      <div class="card">
+        <div style="font-family:'Oswald',sans-serif;font-size:14px;margin-bottom:12px;color:var(--mu)">SVI ZAKAZANI TRENINZI</div>
+        ${Object.entries(window.pEv).sort((a,b)=>+a[0]-+b[0]).map(([d,evs])=>evs.map(e=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br);font-size:12px">
+            <div>
+              <span style="font-weight:600">${d}. Maj</span>
+              <span style="color:var(--mu);margin-left:8px">${e.label}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="color:var(--mu)">${e.time}</span>
+              <span class="bd ${e.type==='utakmica'?'by':'bb'}">${e.type==='utakmica'?'Utakmica':'Trening'}</span>
+            </div>
+          </div>`).join('')).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+window.selectDay=function(d){
+  window.selDay=d;
+  showSec('planer');
+}
+window.addTrening=function(d){
+  const t=document.getElementById('newTime')?.value||'17:00';
+  const l=document.getElementById('newLoc')?.value||'Teren 1';
+  const n=document.getElementById('newNote')?.value||'';
+  if(!window.pEv[d]) window.pEv[d]=[];
+  window.pEv[d].push({type:'trening',label:'Trening'+(n?' — '+n:''),time:t,loc:l});
+  showSec('planer');
+}
+window.delEv=function(d,label){
+  if(window.pEv[d]) window.pEv[d]=window.pEv[d].filter(e=>e.label!==label);
+  if(window.pEv[d]&&window.pEv[d].length===0) delete window.pEv[d];
+  showSec('planer');
+}
+
+function renderRaspored(){
+  const v=window.rasporedView||'calendar';
+  const myEvs=Object.entries(window.pEv).sort((a,b)=>+a[0]-+b[0]);
+  const calView=`
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--br)">
+        <button class="btn btn-o btn-s">← April</button>
+        <span style="font-family:'Oswald',sans-serif;font-size:16px">Maj 2025</span>
+        <button class="btn btn-o btn-s">Jun →</button>
+      </div>
+      ${calGrid(false)}
+    </div>
+    <div style="margin-top:10px;display:flex;gap:10px;font-size:12px;color:var(--mu);align-items:center">
+      <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bl)"></span> Trening &nbsp;
+      <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yl)"></span> Utakmica
+    </div>
+    ${window.selDay && window.pEv[window.selDay] ? `
+    <div class="card" style="margin-top:14px">
+      <div style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:10px">${window.selDay}. Maj 2025</div>
+      ${(window.pEv[window.selDay]||[]).map(e=>`
+        <div style="background:var(--n3);border-radius:8px;padding:10px 12px;margin-bottom:6px;border-left:4px solid ${e.type==='utakmica'?'var(--yl)':'var(--bl)'}">
+          <div style="font-weight:600;font-size:13px">${e.type==='utakmica'?'⚽':'🏃'} ${e.label}</div>
+          <div style="font-size:12px;color:var(--mu);margin-top:3px">🕐 ${e.time} &nbsp; 📍 ${e.loc}</div>
+        </div>`).join('')}
+    </div>` : ''}
+  `;
+  const listView=myEvs.map(([d,evs])=>evs.map(e=>`
+    <div class="ev ${e.type==='utakmica'?'ut':''}">
+      <div class="ev-d">${d}. Maj 2025</div>
+      <div class="ev-n">${e.label}</div>
+      <div class="ev-m"><span>🕐 ${e.time}</span><span>📍 ${e.loc}</span>
+        <span class="bd ${e.type==='utakmica'?'by':'bb'}">${e.type==='utakmica'?'Utakmica':'Trening'}</span>
+      </div>
+    </div>`).join('')).join('');
+
+  return `<div class="ph">
+    <div><div class="pt">Raspored</div><div class="ps">Maj 2025 — U19 Omladinci</div></div>
+    <div style="display:flex;gap:3px;background:var(--n3);padding:3px;border-radius:7px">
+      <button class="btn btn-s" onclick="window.rasporedView='calendar';showSec('raspored')"
+        style="background:${v==='calendar'?'var(--bl)':'transparent'};color:${v==='calendar'?'var(--navy)':'var(--mu)'};border:none;border-radius:5px">📅 Kalendar</button>
+      <button class="btn btn-s" onclick="window.rasporedView='list';showSec('raspored')"
+        style="background:${v==='list'?'var(--bl)':'transparent'};color:${v==='list'?'var(--navy)':'var(--mu)'};border:none;border-radius:5px">☰ Lista</button>
+    </div>
+  </div>
+  ${v==='calendar'?calView:listView}`;
+}
+
+function renderStatIgrac(){
+  const me=players[4];
+  return `<div class="ph"><div><div class="pt">Moje statistike</div><div class="ps">Sezona 2024/25</div></div></div>
+  <div class="g4" style="margin-bottom:20px">
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--gr)">${me.goals}</div><div class="mini-stat-l">Golova</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">${me.as}</div><div class="mini-stat-l">Asistencija</div></div>
+    <div class="mini-stat"><div class="mini-stat-v">${me.att}/${me.tot}</div><div class="mini-stat-l">Treninzi</div></div>
+    <div class="mini-stat"><div class="mini-stat-v" style="color:var(--bl)">${me.rat}</div><div class="mini-stat-l">Prosek</div></div>
+  </div>
+  <div class="card"><div style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:14px">Ocene po utakmicama</div>
+    ${['vs FK Zemun (P 2-1)','vs FK Voždovac (P 3-2)','vs FK BSK (R 1-1)','vs FK Kolubara (P 2-0)','vs FK Napredak (P 4-1)'].map((o,i)=>{
+      const r=[8.5,8.7,7.2,8.0,8.8][i];
+      const w=((r-5)/5*100);
+      return `<div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span style="color:var(--mu)">${o}</span>
+          <span style="font-weight:700;font-family:'Oswald',sans-serif;color:${r>=8?'var(--gr)':'var(--tx)'}">${r}</span>
+        </div>
+        <div style="height:5px;background:var(--br);border-radius:3px">
+          <div style="height:100%;width:${w}%;background:var(--bl);border-radius:3px"></div></div>
+      </div>`;}).join('')}
+  </div>`;
+}
+
+function renderClaIgrac(){
+  return `<div class="ph"><div><div class="pt">Članarina</div><div class="ps">Status plaćanja</div></div></div>
+  <div class="card" style="text-align:center;padding:28px">
+    <div style="font-size:48px;margin-bottom:12px">✅</div>
+    <div style="font-family:'Oswald',sans-serif;font-size:22px;color:var(--gr);margin-bottom:6px">Članarina plaćena</div>
+    <div style="color:var(--mu);font-size:13px">April 2025 · FK Sinđelić Beograd</div>
+    <div style="margin-top:12px;color:var(--mu);font-size:12px">Sledeće plaćanje: 1. Maj 2025</div>
+  </div>
+  <div class="card"><div style="font-family:'Oswald',sans-serif;font-size:14px;margin-bottom:12px;color:var(--mu)">ISTORIJA PLAĆANJA</div>
+    ${['April 2025','Mart 2025','Februar 2025','Januar 2025'].map(m=>`
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--br);font-size:13px">
+        <span>${m}</span><span class="bd bg_">✓ Plaćeno</span></div>`).join('')}
+  </div>`;
+}
+
+sv('predsednik');
+</script>
+</body>
+</html>
